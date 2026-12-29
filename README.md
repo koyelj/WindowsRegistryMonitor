@@ -80,86 +80,45 @@ It uses baseline comparison and integrity verification to identify unexpected mo
 
 WindowsRegistryMonitor/
 
-â”‚
-
-â”œâ”€â”€ alerts/
-
-â”‚   â””â”€â”€ alert\_manager.py
-
-â”‚
-
-â”œâ”€â”€ baseline/
-
-â”‚   â””â”€â”€ baseline\_manager.py
-
-â”‚
-
-â”œâ”€â”€ config/
-
-â”‚
-
-â”œâ”€â”€ core/
-
-â”‚   â””â”€â”€ registry\_monitor.py
-
-â”‚
-
-â”œâ”€â”€ database/
-
-â”‚   â”œâ”€â”€ db\_manager.py
-
-â”‚   â””â”€â”€ registry\_monitor.db
-
-â”‚
-
-â”œâ”€â”€ detector/
-
-â”‚   â””â”€â”€ change\_detector.py
-
-â”‚
-
-â”œâ”€â”€ integrity/
-
-â”‚   â””â”€â”€ integrity\_checker.py
-
-â”‚
-
-â”œâ”€â”€ logs/
-
-â”‚
-
-â”œâ”€â”€ monitor/
-
-â”‚   â””â”€â”€ monitor\_service.py
-
-â”‚
-
-â”œâ”€â”€ reports/
-
-â”‚   â””â”€â”€ report\_generator.py
-
-â”‚
-
-â”œâ”€â”€ screenshots/
-
-â”‚
-
-â”œâ”€â”€ static/
-
-â”‚
-
-â”œâ”€â”€ templates/
-
-â”‚
-
-â”œâ”€â”€ main.py
-
-â”œâ”€â”€ requirements.txt
-
-â””â”€â”€ README.md
-
-```
-
+WindowsRegistryMonitor/
+|
+|-- alerts/
+|   |-- alert_manager.py
+|
+|-- baseline/
+|   |-- baseline_manager.py
+|
+|-- config/
+|
+|-- core/
+|   |-- registry_monitor.py
+|
+|-- database/
+|   |-- db_manager.py
+|
+|-- detector/
+|   |-- change_detector.py
+|
+|-- integrity/
+|   |-- integrity_checker.py
+|
+|-- logs/
+|
+|-- monitor/
+|   |-- monitor_service.py
+|
+|-- reports/
+|   |-- report_generator.py
+|
+|-- screenshots/
+|
+|-- static/
+|
+|-- templates/
+|
+|-- main.py
+|-- requirements.txt
+|-- README.md
 
 
 ## Installation
@@ -229,19 +188,6 @@ python -m pip install -r requirements.txt
 python main.py
 
 ```
-
-
-
-Open the following URL in your browser:
-
-
-
-```text
-
-http://127.0.0.1:5000
-
-```
-
 
 
 ### Start the Registry Monitoring Service
