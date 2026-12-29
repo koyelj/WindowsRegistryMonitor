@@ -1,30 +1,45 @@
-import winreg
+
 import hashlib
 import json
+import platform
 from datetime import datetime
 from pathlib import Path
+
+try:
+    import winreg
+    WINDOWS_REGISTRY_AVAILABLE = True
+except ImportError:
+    winreg = None
+    WINDOWS_REGISTRY_AVAILABLE = False
 
 
 BASELINE_FILE = Path("baseline/registry_baseline.json")
 
-REGISTRY_PATHS = {
-    "Run": (
-        winreg.HKEY_CURRENT_USER,
-        r"Software\Microsoft\Windows\CurrentVersion\Run"
-    ),
-    "RunOnce": (
-        winreg.HKEY_CURRENT_USER,
-        r"Software\Microsoft\Windows\CurrentVersion\RunOnce"
-    ),
-    "Test": (
-        winreg.HKEY_CURRENT_USER,
-        r"Software\WindowsRegistryMonitor\Test"
-    ),
-}
+
+if WINDOWS_REGISTRY_AVAILABLE:
+    REGISTRY_PATHS = {
+        "Run": (
+            winreg.HKEY_CURRENT_USER,
+            r"Software\Microsoft\Windows\CurrentVersion\Run"
+        ),
+        "RunOnce": (
+            winreg.HKEY_CURRENT_USER,
+            r"Software\Microsoft\Windows\CurrentVersion\RunOnce"
+        ),
+        "Test": (
+            winreg.HKEY_CURRENT_USER,
+            r"Software\WindowsRegistryMonitor\Test"
+        ),
+    }
+else:
+    REGISTRY_PATHS = {}
 
 
 def read_registry_key(root, subkey):
     results = {}
+
+    if not WINDOWS_REGISTRY_AVAILABLE:
+        return results
 
     try:
         with winreg.OpenKey(root, subkey, 0, winreg.KEY_READ) as key:
@@ -48,6 +63,9 @@ def read_registry_key(root, subkey):
 
 
 def collect_registry_data():
+    if not WINDOWS_REGISTRY_AVAILABLE:
+        return {}
+
     data = {}
 
     for name, (root, subkey) in REGISTRY_PATHS.items():
@@ -62,6 +80,12 @@ def calculate_hash(data):
 
 
 def save_baseline():
+    if not WINDOWS_REGISTRY_AVAILABLE:
+        return {
+            "status": "UNSUPPORTED_PLATFORM",
+            "message": "Windows Registry monitoring is only available on Windows."
+        }
+
     BASELINE_FILE.parent.mkdir(parents=True, exist_ok=True)
 
     data = collect_registry_data()
@@ -81,6 +105,15 @@ def save_baseline():
 
 
 def check_registry_changes():
+    if not WINDOWS_REGISTRY_AVAILABLE:
+        return {
+            "status": "UNSUPPORTED_PLATFORM",
+            "message": "Live Registry monitoring requires a Windows operating system.",
+            "checked_at": datetime.now().isoformat(),
+            "changes": [],
+            "total_changes": 0
+        }
+
     if not BASELINE_FILE.exists():
         return {
             "status": "NO_BASELINE",

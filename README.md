@@ -205,3 +205,32 @@ The main objective of this project is to demonstrate practical cybersecurity con
 This project is developed for educational purposes and cybersecurity laboratory demonstrations.
 
 It monitors selected Windows Registry locations under the current Windows user account. It is not intended to replace a professional Endpoint Detection and Response (EDR) solution.
+
+
+---
+
+## Deployment
+
+The web dashboard is configured for deployment using Render and Gunicorn.
+
+**Deployment Platform:** Render
+
+**Build Command:**
+```bash
+pip install -r requirements.txt
+```
+
+**Start Command:**
+```bash
+gunicorn main:app
+```
+
+**Public Deployment URL:** To be added after successful deployment.
+
+### Deployment Compatibility
+
+The dashboard supports deployment on Linux hosting environments. However, live Windows Registry monitoring requires a Windows operating system.
+
+The hosted Linux dashboard is intended for demonstration purposes and does not directly monitor the user's local Windows Registry.
+
+For full Registry monitoring functionality, run the application locally on Windows.
